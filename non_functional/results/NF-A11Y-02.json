@@ -1,0 +1,34 @@
+{
+  "tool": "axe-core",
+  "url": "https://qaplayground.com/bank/transfer",
+  "violations": [
+    {
+      "id": "aria-allowed-role",
+      "impact": "minor",
+      "nodes": 1,
+      "help": "ARIA role should be appropriate for the element"
+    },
+    {
+      "id": "landmark-main-is-top-level",
+      "impact": "moderate",
+      "nodes": 1,
+      "help": "Main landmark should not be contained in another landmark"
+    },
+    {
+      "id": "landmark-no-duplicate-main",
+      "impact": "moderate",
+      "nodes": 1,
+      "help": "Document should not have more than one main landmark"
+    },
+    {
+      "id": "landmark-unique",
+      "impact": "moderate",
+      "nodes": 2,
+      "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination"
+    }
+  ],
+  "check": "NF-A11Y-02",
+  "recorded_at": "2026-12-01T15:43:59",
+  "os": "Windows 11",
+  "python": "3.14.0"
+}

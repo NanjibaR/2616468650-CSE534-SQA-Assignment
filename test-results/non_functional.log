@@ -1,0 +1,61 @@
+# non_functional run started 2026-12-01 15:43:52
+============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0 -- E:\CSE534\2616468650_SQA_Project\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+metadata: {'Python': '3.14.0', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'cov': '7.1.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0'}}
+rootdir: E:\CSE534\2616468650_SQA_Project\2616468650_CSE534_SQA_Assignment
+configfile: pytest.ini
+plugins: cov-7.1.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0
+collecting ... collected 20 items
+
+non_functional/test_accessibility.py::test_axe_scan_login_page[chromium] PASSED [  5%]
+non_functional/test_accessibility.py::test_axe_scan_transfer_page[chromium] PASSED [ 10%]
+non_functional/test_accessibility.py::test_keyboard_only_login[chromium] PASSED [ 15%]
+non_functional/test_accessibility.py::test_form_fields_have_accessible_names[chromium] FAILED [ 20%]
+non_functional/test_accessibility.py::test_icon_buttons_named_and_errors_announced[chromium] PASSED [ 25%]
+non_functional/test_accessibility.py::test_skip_link_and_language[chromium] PASSED [ 30%]
+non_functional/test_compatibility.py::test_mobile_viewport_navigation[chromium] PASSED [ 35%]
+non_functional/test_compatibility.py::test_tablet_viewport_forms_fit[chromium] PASSED [ 40%]
+non_functional/test_performance.py::test_login_page_load_time[chromium] PASSED [ 45%]
+non_functional/test_performance.py::test_login_to_dashboard_ready_time[chromium] PASSED [ 50%]
+non_functional/test_performance.py::test_in_app_navigation_time_all_pages[chromium] PASSED [ 55%]
+non_functional/test_performance.py::test_slow_user_dashboard_delay[chromium] PASSED [ 60%]
+non_functional/test_reliability_usability.py::test_repeated_login_logout_cycles[chromium] PASSED [ 65%]
+non_functional/test_reliability_usability.py::test_repeated_transfers_produce_consistent_balances[chromium] PASSED [ 70%]
+non_functional/test_reliability_usability.py::test_dashboard_consistent_across_reloads[chromium] PASSED [ 75%]
+non_functional/test_reliability_usability.py::test_error_messages_are_specific_and_actionable[chromium] PASSED [ 80%]
+non_functional/test_reliability_usability.py::test_review_step_prevents_accidental_transfers[chromium] PASSED [ 85%]
+non_functional/test_compatibility.py::test_core_workflow_on_browser_engine[chromium-NF-COMP-01] PASSED [ 90%]
+non_functional/test_compatibility.py::test_core_workflow_on_browser_engine[firefox-NF-COMP-02] PASSED [ 95%]
+non_functional/test_compatibility.py::test_core_workflow_on_browser_engine[webkit-NF-COMP-03] PASSED [100%]
+
+================================== FAILURES ===================================
+______________ test_form_fields_have_accessible_names[chromium] _______________
+
+bank = <tests.playwright.pages.bank.BankApp object at 0x00000173FE4410F0>
+
+    @pytest.mark.tc("NF-A11Y-04")
+    def test_form_fields_have_accessible_names(bank):
+        """WCAG 1.3.1 / 4.1.2: every visible input on Transfer, Send Money and Profile has a label or aria-label."""
+        missing = {}
+        for name in ("transfer", "send-money", "profile"):
+            bank.shell.go(name)
+            bank.page.wait_for_timeout(500)
+            unnamed = bank.page.evaluate("""() => [...document.querySelectorAll('main input:not([type=hidden]), main textarea')]
+                .filter(el => el.offsetParent !== null)
+                .filter(el => !(el.labels && el.labels.length) && !el.getAttribute('aria-label')
+                              && !el.getAttribute('aria-labelledby'))
+                .map(el => el.id || el.name || el.dataset.testid)""")
+            if unnamed:
+                missing[name] = unnamed
+        record("NF-A11Y-04", unlabeled_inputs=missing)
+>       assert not missing, missing
+E       AssertionError: {'transfer': ['base-ui-_r_d_']}
+E       assert not {'transfer': ['base-ui-_r_d_']}
+
+non_functional\test_accessibility.py:84: AssertionError
+- generated xml file: E:\CSE534\2616468650_SQA_Project\2616468650_CSE534_SQA_Assignment\test-results\non_functional.xml -
+- Generated html report: file:///E:/CSE534/2616468650_SQA_Project/2616468650_CSE534_SQA_Assignment/test-results/non_functional.html -
+=========================== short test summary info ===========================
+FAILED non_functional/test_accessibility.py::test_form_fields_have_accessible_names[chromium]
+================== 1 failed, 19 passed in 116.82s (0:01:56) ===================

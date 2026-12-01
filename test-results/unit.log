@@ -1,0 +1,151 @@
+# unit run started 2026-12-01 15:39:33
+============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0 -- E:\CSE534\2616468650_SQA_Project\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+metadata: {'Python': '3.14.0', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'cov': '7.1.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0'}}
+rootdir: E:\CSE534\2616468650_SQA_Project\2616468650_CSE534_SQA_Assignment
+configfile: pytest.ini
+plugins: cov-7.1.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0
+collecting ... collected 120 items
+
+tests/unit/test_auth.py::test_valid_standard_user_login PASSED           [  0%]
+tests/unit/test_auth.py::test_username_is_trimmed PASSED                 [  1%]
+tests/unit/test_auth.py::test_username_is_case_sensitive PASSED          [  2%]
+tests/unit/test_auth.py::test_missing_username_message[] PASSED          [  3%]
+tests/unit/test_auth.py::test_missing_username_message[   ] PASSED       [  4%]
+tests/unit/test_auth.py::test_missing_username_message[None] PASSED      [  5%]
+tests/unit/test_auth.py::test_missing_password_message PASSED            [  5%]
+tests/unit/test_auth.py::test_wrong_password_and_unknown_user_share_generic_message PASSED [  6%]
+tests/unit/test_auth.py::test_locked_user_is_rejected_with_suspension_message PASSED [  7%]
+tests/unit/test_auth.py::test_locked_user_with_wrong_password_gets_generic_message PASSED [  8%]
+tests/unit/test_auth.py::test_frozen_user_can_login_but_cannot_move_money PASSED [  9%]
+tests/unit/test_auth.py::test_admin_uses_its_own_password PASSED         [ 10%]
+tests/unit/test_auth.py::test_sidebar_initials[standard_user-ST] PASSED  [ 10%]
+tests/unit/test_auth.py::test_sidebar_initials[error_user-ER] PASSED     [ 11%]
+tests/unit/test_auth.py::test_sidebar_initials[-] PASSED                 [ 12%]
+tests/unit/test_ledger.py::test_transfer_moves_money_between_own_accounts PASSED [ 13%]
+tests/unit/test_ledger.py::test_transfer_creates_debit_and_credit_entries_with_memo PASSED [ 14%]
+tests/unit/test_ledger.py::test_transfer_reference_uses_mocked_clock_and_rng PASSED [ 15%]
+tests/unit/test_ledger.py::test_failed_transfer_leaves_state_unchanged PASSED [ 15%]
+tests/unit/test_ledger.py::test_transfer_total_money_is_conserved PASSED [ 16%]
+tests/unit/test_ledger.py::test_send_money_debits_account_and_logs_payee PASSED [ 17%]
+tests/unit/test_ledger.py::test_send_money_to_unknown_payee_is_rejected PASSED [ 18%]
+tests/unit/test_ledger.py::test_future_bill_is_scheduled_not_debited PASSED [ 19%]
+tests/unit/test_ledger.py::test_bill_paid_today_is_debited_immediately PASSED [ 20%]
+tests/unit/test_ledger.py::test_new_loan_is_pending_and_raises_active_total PASSED [ 20%]
+tests/unit/test_ledger.py::test_active_loan_total_excludes_closed_loans PASSED [ 21%]
+tests/unit/test_ledger.py::test_overdraft_net_worth_and_flag PASSED      [ 22%]
+tests/unit/test_ledger.py::test_frozen_bank_cannot_send_money PASSED     [ 23%]
+tests/unit/test_money.py::test_parse_plain_number PASSED                 [ 24%]
+tests/unit/test_money.py::test_parse_strips_currency_symbol_and_commas PASSED [ 25%]
+tests/unit/test_money.py::test_parse_empty_input_returns_none[] PASSED   [ 25%]
+tests/unit/test_money.py::test_parse_empty_input_returns_none[   ] PASSED [ 26%]
+tests/unit/test_money.py::test_parse_empty_input_returns_none[None] PASSED [ 27%]
+tests/unit/test_money.py::test_parse_rejects_garbage_nan_and_infinity[abc] PASSED [ 28%]
+tests/unit/test_money.py::test_parse_rejects_garbage_nan_and_infinity[12a] PASSED [ 29%]
+tests/unit/test_money.py::test_parse_rejects_garbage_nan_and_infinity[1.2.3] PASSED [ 30%]
+tests/unit/test_money.py::test_parse_rejects_garbage_nan_and_infinity[NaN] PASSED [ 30%]
+tests/unit/test_money.py::test_parse_rejects_garbage_nan_and_infinity[Infinity] PASSED [ 31%]
+tests/unit/test_money.py::test_parse_rejects_garbage_nan_and_infinity[True] PASSED [ 32%]
+tests/unit/test_money.py::test_valid_amount_minimum_one_cent PASSED      [ 33%]
+tests/unit/test_money.py::test_zero_and_negative_amounts_are_invalid[0] PASSED [ 34%]
+tests/unit/test_money.py::test_zero_and_negative_amounts_are_invalid[0.00] PASSED [ 35%]
+tests/unit/test_money.py::test_zero_and_negative_amounts_are_invalid[-5] PASSED [ 35%]
+tests/unit/test_money.py::test_zero_and_negative_amounts_are_invalid[-0.01] PASSED [ 36%]
+tests/unit/test_money.py::test_sub_cent_amount_is_invalid PASSED         [ 37%]
+tests/unit/test_money.py::test_two_decimal_amount_is_valid PASSED        [ 38%]
+tests/unit/test_money.py::test_format_currency_thousands_separator PASSED [ 39%]
+tests/unit/test_money.py::test_format_currency_negative_overdraft_balance PASSED [ 40%]
+tests/unit/test_money.py::test_round_half_up_not_bankers_rounding PASSED [ 40%]
+tests/unit/test_money.py::test_format_signed_credit_and_debit PASSED     [ 41%]
+tests/unit/test_money.py::test_format_large_amount_max_loan PASSED       [ 42%]
+tests/unit/test_money.py::test_parse_accepts_numeric_types PASSED        [ 43%]
+tests/unit/test_queries.py::test_search_is_case_insensitive_substring PASSED [ 44%]
+tests/unit/test_queries.py::test_credit_and_debit_filters_partition_the_list PASSED [ 45%]
+tests/unit/test_queries.py::test_account_filter_and_no_match PASSED      [ 45%]
+tests/unit/test_queries.py::test_sort_by_amount_both_directions PASSED   [ 46%]
+tests/unit/test_queries.py::test_pagination_info_text[chromium-1-Showing 1\u201310 of 21] PASSED [ 47%]
+tests/unit/test_queries.py::test_pagination_info_text[chromium-2-Showing 11\u201320 of 21] PASSED [ 48%]
+tests/unit/test_queries.py::test_pagination_info_text[chromium-3-Showing 21\u201321 of 21] PASSED [ 49%]
+tests/unit/test_queries.py::test_pagination_clamps_out_of_range_pages_and_rejects_bad_size PASSED [ 50%]
+tests/unit/test_queries.py::test_running_balance_matches_account_detail_page PASSED [ 50%]
+tests/unit/test_queries.py::test_unread_notifications_count_and_label PASSED [ 51%]
+tests/unit/test_refs_dates.py::test_reference_format_with_seeded_rng PASSED [ 52%]
+tests/unit/test_refs_dates.py::test_unknown_reference_prefix_raises PASSED [ 53%]
+tests/unit/test_refs_dates.py::test_reference_validation[TXN-20261127-7812-True] PASSED [ 54%]
+tests/unit/test_refs_dates.py::test_reference_validation[SND-20261127-6396-True] PASSED [ 55%]
+tests/unit/test_refs_dates.py::test_reference_validation[BILL-20261127-2954-True] PASSED [ 55%]
+tests/unit/test_refs_dates.py::test_reference_validation[TXN-2026112-7812-False] PASSED [ 56%]
+tests/unit/test_refs_dates.py::test_reference_validation[txn-20261127-7812-False] PASSED [ 57%]
+tests/unit/test_refs_dates.py::test_reference_validation[-False] PASSED  [ 58%]
+tests/unit/test_refs_dates.py::test_reference_date_extraction PASSED     [ 59%]
+tests/unit/test_refs_dates.py::test_dhaka_customer_local_date_differs_from_utc_after_midnight PASSED [ 60%]
+tests/unit/test_refs_dates.py::test_clock_is_mockable PASSED             [ 60%]
+tests/unit/test_refs_dates.py::test_display_date_and_is_past PASSED      [ 61%]
+tests/unit/test_validators.py::test_transfer_validation_order_from_then_to PASSED [ 62%]
+tests/unit/test_validators.py::test_transfer_same_account_rejected PASSED [ 63%]
+tests/unit/test_validators.py::test_transfer_invalid_amounts[] PASSED    [ 64%]
+tests/unit/test_validators.py::test_transfer_invalid_amounts[0] PASSED   [ 65%]
+tests/unit/test_validators.py::test_transfer_invalid_amounts[-5] PASSED  [ 65%]
+tests/unit/test_validators.py::test_transfer_invalid_amounts[abc] PASSED [ 66%]
+tests/unit/test_validators.py::test_transfer_exact_balance_allowed_one_cent_over_rejected PASSED [ 67%]
+tests/unit/test_validators.py::test_transfer_blocked_for_frozen_account PASSED [ 68%]
+tests/unit/test_validators.py::test_send_money_validation_order PASSED   [ 69%]
+tests/unit/test_validators.py::test_payee_required_fields PASSED         [ 70%]
+tests/unit/test_validators.py::test_payee_routing_must_be_exactly_9_digits[12345678] PASSED [ 70%]
+tests/unit/test_validators.py::test_payee_routing_must_be_exactly_9_digits[1234567890] PASSED [ 71%]
+tests/unit/test_validators.py::test_payee_routing_must_be_exactly_9_digits[12345678a] PASSED [ 72%]
+tests/unit/test_validators.py::test_payee_routing_must_be_exactly_9_digits[] PASSED [ 73%]
+tests/unit/test_validators.py::test_payee_account_number_length_boundaries[1234567-False] PASSED [ 74%]
+tests/unit/test_validators.py::test_payee_account_number_length_boundaries[12345678-True] PASSED [ 75%]
+tests/unit/test_validators.py::test_payee_account_number_length_boundaries[12345678901234567-True] PASSED [ 75%]
+tests/unit/test_validators.py::test_payee_account_number_length_boundaries[123456789012345678-False] PASSED [ 76%]
+tests/unit/test_validators.py::test_bill_payment_date_in_past_rejected_today_allowed PASSED [ 77%]
+tests/unit/test_validators.py::test_bill_payment_requires_biller PASSED  [ 78%]
+tests/unit/test_validators.py::test_biller_search_is_case_insensitive_and_matches_reference PASSED [ 79%]
+tests/unit/test_validators.py::test_biller_search_no_match_and_blank_query PASSED [ 80%]
+tests/unit/test_validators.py::test_valid_loan_application PASSED        [ 80%]
+tests/unit/test_validators.py::test_loan_type_must_be_from_list PASSED   [ 81%]
+tests/unit/test_validators.py::test_loan_amount_boundaries PASSED        [ 82%]
+tests/unit/test_validators.py::test_loan_rate_must_be_positive[] PASSED  [ 83%]
+tests/unit/test_validators.py::test_loan_rate_must_be_positive[0] PASSED [ 84%]
+tests/unit/test_validators.py::test_loan_rate_must_be_positive[-2] PASSED [ 85%]
+tests/unit/test_validators.py::test_loan_rate_upper_bound PASSED         [ 85%]
+tests/unit/test_validators.py::test_loan_purpose_required PASSED         [ 86%]
+tests/unit/test_validators.py::test_email_validation[alex.morgan@example.com-None] PASSED [ 87%]
+tests/unit/test_validators.py::test_email_validation[bad-email-Please enter a valid email address.] PASSED [ 88%]
+tests/unit/test_validators.py::test_email_validation[a@b-Please enter a valid email address.] PASSED [ 89%]
+tests/unit/test_validators.py::test_email_validation[-Please enter your email address.] PASSED [ 90%]
+tests/unit/test_validators.py::test_phone_format[(415) 555-0101-True] PASSED [ 90%]
+tests/unit/test_validators.py::test_phone_format[+14155550101-True] PASSED [ 91%]
+tests/unit/test_validators.py::test_phone_format[abc-False] PASSED       [ 92%]
+tests/unit/test_validators.py::test_phone_format[415-555-0101-False] PASSED [ 93%]
+tests/unit/test_validators.py::test_phone_format[+8801712345678-False] PASSED [ 94%]
+tests/unit/test_validators.py::test_profile_first_name_required PASSED   [ 95%]
+tests/unit/test_validators.py::test_password_change_rules[---Please fill in all password fields.] PASSED [ 95%]
+tests/unit/test_validators.py::test_password_change_rules[wrong-pass-newpass123-newpass123-Current password is incorrect.] PASSED [ 96%]
+tests/unit/test_validators.py::test_password_change_rules[old-pass-1-abc-abc-New password must be at least 8 characters.] PASSED [ 97%]
+tests/unit/test_validators.py::test_password_change_rules[old-pass-1-newpass123-newpass124-New passwords do not match.] PASSED [ 98%]
+tests/unit/test_validators.py::test_password_change_rules[old-pass-1-old-pass-1-old-pass-1-New password must be different from the current password.] PASSED [ 99%]
+tests/unit/test_validators.py::test_password_change_rules[old-pass-1-Dhaka#2026-Dhaka#2026-None] PASSED [100%]
+
+- generated xml file: E:\CSE534\2616468650_SQA_Project\2616468650_CSE534_SQA_Assignment\test-results\unit.xml -
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.0-final-0 _______________
+
+Name                           Stmts   Miss Branch BrPart  Cover
+----------------------------------------------------------------
+src\securebank\__init__.py         1      0      0      0   100%
+src\securebank\auth.py            34      0      8      0   100%
+src\securebank\dates.py           20      0      0      0   100%
+src\securebank\ledger.py         145     10     34      4    91%
+src\securebank\money.py           34      0      8      0   100%
+src\securebank\refs.py            24      0      6      0   100%
+src\securebank\seed.py            15      0      0      0   100%
+src\securebank\validators.py     134      7     68      5    93%
+----------------------------------------------------------------
+TOTAL                            407     17    124      9    94%
+Coverage HTML written to dir E:\CSE534\2616468650_SQA_Project\2616468650_CSE534_SQA_Assignment\test-results\coverage_html
+Coverage XML written to file E:\CSE534\2616468650_SQA_Project\2616468650_CSE534_SQA_Assignment\test-results\coverage.xml
+- Generated html report: file:///E:/CSE534/2616468650_SQA_Project/2616468650_CSE534_SQA_Assignment/test-results/unit.html -
+============================= 120 passed in 0.75s =============================

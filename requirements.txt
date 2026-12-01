@@ -1,0 +1,13 @@
+# Python 3.10+ recommended (developed with 3.13)
+pytest>=8.0
+pytest-cov>=5.0
+pytest-html>=4.1
+pytest-playwright>=0.5
+playwright>=1.49
+selenium>=4.20
+requests>=2.31
+flask>=3.0
+axe-playwright-python>=0.1.4
+openpyxl>=3.1
+markdown>=3.5
+tzdata>=2024.1 ; sys_platform == "win32"

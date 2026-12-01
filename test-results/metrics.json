@@ -1,0 +1,157 @@
+{
+  "generated": "01 December 2026, 23:13",
+  "suites": [
+    {
+      "key": "unit",
+      "title": "Unit tests (pytest)",
+      "path": "tests/unit",
+      "planned": 120,
+      "passed": 120,
+      "failed": 0,
+      "blocked": 0,
+      "not_executed": 0,
+      "executed": 120,
+      "ids": 76,
+      "run_at": "2026-12-01T15:39:34.908551+06:00",
+      "exec_rate": 100.0,
+      "pass_rate": 100.0
+    },
+    {
+      "key": "api",
+      "title": "API tests (requests + pytest)",
+      "path": "tests/api",
+      "planned": 53,
+      "passed": 52,
+      "failed": 1,
+      "blocked": 0,
+      "not_executed": 0,
+      "executed": 53,
+      "ids": 34,
+      "run_at": "2026-12-01T15:39:36.909636+06:00",
+      "exec_rate": 100.0,
+      "pass_rate": 98.11320754716981
+    },
+    {
+      "key": "integration",
+      "title": "Integration tests",
+      "path": "tests/integration",
+      "planned": 19,
+      "passed": 17,
+      "failed": 2,
+      "blocked": 0,
+      "not_executed": 0,
+      "executed": 19,
+      "ids": 18,
+      "run_at": "2026-12-01T15:39:51.448276+06:00",
+      "exec_rate": 100.0,
+      "pass_rate": 89.47368421052632
+    },
+    {
+      "key": "selenium",
+      "title": "Functional - Selenium",
+      "path": "tests/selenium",
+      "planned": 15,
+      "passed": 13,
+      "failed": 2,
+      "blocked": 0,
+      "not_executed": 0,
+      "executed": 15,
+      "ids": 15,
+      "run_at": "2026-12-01T15:41:06.228667+06:00",
+      "exec_rate": 100.0,
+      "pass_rate": 86.66666666666667
+    },
+    {
+      "key": "playwright",
+      "title": "Functional - Playwright",
+      "path": "tests/playwright",
+      "planned": 15,
+      "passed": 13,
+      "failed": 2,
+      "blocked": 0,
+      "not_executed": 0,
+      "executed": 15,
+      "ids": 15,
+      "run_at": "2026-12-01T15:42:54.213019+06:00",
+      "exec_rate": 100.0,
+      "pass_rate": 86.66666666666667
+    },
+    {
+      "key": "non_functional",
+      "title": "Non-functional checks",
+      "path": "non_functional",
+      "planned": 20,
+      "passed": 19,
+      "failed": 1,
+      "blocked": 0,
+      "not_executed": 0,
+      "executed": 20,
+      "ids": 20,
+      "run_at": "2026-12-01T15:43:53.648690+06:00",
+      "exec_rate": 100.0,
+      "pass_rate": 95.0
+    }
+  ],
+  "totals": {
+    "planned": 242,
+    "executed": 242,
+    "passed": 234,
+    "failed": 8,
+    "blocked": 0,
+    "not_executed": 0,
+    "ids": 178
+  },
+  "execution_rate": 100.0,
+  "pass_rate": 96.69421487603306,
+  "coverage": {
+    "line": 95.82000000000001,
+    "branch": 89.52,
+    "files": [
+      [
+        "__init__.py",
+        100.0
+      ],
+      [
+        "auth.py",
+        100.0
+      ],
+      [
+        "dates.py",
+        100.0
+      ],
+      [
+        "ledger.py",
+        93.10000000000001
+      ],
+      [
+        "money.py",
+        100.0
+      ],
+      [
+        "refs.py",
+        100.0
+      ],
+      [
+        "seed.py",
+        100.0
+      ],
+      [
+        "validators.py",
+        94.78
+      ]
+    ]
+  },
+  "defects": {
+    "by_severity": {
+      "High": 2,
+      "Medium": 5,
+      "Low": 4
+    },
+    "by_priority": {
+      "P1": 1,
+      "P2": 5,
+      "P3": 4,
+      "P4": 1
+    }
+  }
+}

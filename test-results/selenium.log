@@ -1,0 +1,77 @@
+# selenium run started 2026-12-01 15:41:05
+============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0 -- E:\CSE534\2616468650_SQA_Project\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+metadata: {'Python': '3.14.0', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'cov': '7.1.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0'}}
+rootdir: E:\CSE534\2616468650_SQA_Project\2616468650_CSE534_SQA_Assignment
+configfile: pytest.ini
+plugins: cov-7.1.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0
+collecting ... collected 15 items
+
+tests/selenium/test_selenium_functional.py::test_login_page_elements PASSED [  6%]
+tests/selenium/test_selenium_functional.py::test_valid_login_shows_dashboard_and_user PASSED [ 13%]
+tests/selenium/test_selenium_functional.py::test_invalid_credentials_error PASSED [ 20%]
+tests/selenium/test_selenium_functional.py::test_locked_user_rejected PASSED [ 26%]
+tests/selenium/test_selenium_functional.py::test_forgot_password_validation_and_success PASSED [ 33%]
+tests/selenium/test_selenium_functional.py::test_transfer_end_to_end PASSED [ 40%]
+tests/selenium/test_selenium_functional.py::test_transfer_requires_from_account PASSED [ 46%]
+tests/selenium/test_selenium_functional.py::test_send_money_to_existing_payee PASSED [ 53%]
+tests/selenium/test_selenium_functional.py::test_bill_pay_rejects_past_date PASSED [ 60%]
+tests/selenium/test_selenium_functional.py::test_add_payee_routing_validation PASSED [ 66%]
+tests/selenium/test_selenium_functional.py::test_mark_notification_read_updates_badge PASSED [ 73%]
+tests/selenium/test_selenium_functional.py::test_frozen_user_money_movement_disabled PASSED [ 80%]
+tests/selenium/test_selenium_functional.py::test_quick_action_navigation_and_theme_toggle PASSED [ 86%]
+tests/selenium/test_selenium_functional.py::test_loan_interest_rate_upper_limit FAILED [ 93%]
+tests/selenium/test_selenium_functional.py::test_send_money_rejects_sub_cent_amount FAILED [100%]
+
+================================== FAILURES ===================================
+_____________________ test_loan_interest_rate_upper_limit _____________________
+
+logged_in = <selenium.webdriver.chrome.webdriver.WebDriver (session="d9f9774faf293e4cdf94cfc50d591927")>
+
+    @pytest.mark.tc("SE-14")
+    @pytest.mark.defect("DEF-02")
+    def test_loan_interest_rate_upper_limit(logged_in):
+        """A 1000 % interest rate must be rejected before the confirmation dialog."""
+        page = LoanPage(logged_in).open()
+        page.fill("Personal", "5000", "12 months", "1000", CHECKING, "Laptop for university")
+        page.click("review-loan-btn")
+        outcome = page.wait.until(lambda d: d.find_elements(*tid("loan-confirm-dialog"))
+                                  or d.find_elements(*tid("apply-loan-error-message")))
+>       assert outcome[0].get_attribute("data-testid") == "apply-loan-error-message", \
+            "1000% interest rate was accepted and reached the confirmation dialog"
+E       AssertionError: 1000% interest rate was accepted and reached the confirmation dialog
+E       assert 'loan-confirm-dialog' == 'apply-loan-error-message'
+E         
+E         - apply-loan-error-message
+E         + loan-confirm-dialog
+
+tests\selenium\test_selenium_functional.py:179: AssertionError
+___________________ test_send_money_rejects_sub_cent_amount ___________________
+
+logged_in = <selenium.webdriver.chrome.webdriver.WebDriver (session="ad71c6d31eb72c055cd926561b45d9df")>
+
+    @pytest.mark.tc("SE-15")
+    @pytest.mark.defect("DEF-03")
+    def test_send_money_rejects_sub_cent_amount(logged_in):
+        """$0.001 must be rejected ('Please enter a valid amount.'), not shown as $0.00 for confirmation."""
+        page = SendMoneyPage(logged_in).open()
+        page.fill(CHECKING, "Rahul Sharma", "0.001")
+        page.click("review-send-btn")
+        outcome = page.wait.until(lambda d: d.find_elements(*tid("send-money-confirm-dialog"))
+                                  or d.find_elements(*tid("send-money-error")))
+>       assert outcome[0].get_attribute("data-testid") == "send-money-error", \
+            f"0.001 accepted; confirm dialog shows: {outcome[0].text!r}"
+E       AssertionError: 0.001 accepted; confirm dialog shows: 'Confirm Send Money\nFrom\nEveryday Checking\nTo\nRahul Sharma\nAmount\n$0.00\nCancel\nConfirm & Send\nClose'
+E       assert 'send-money-confirm-dialog' == 'send-money-error'
+E         
+E         - send-money-error
+E         + send-money-confirm-dialog
+
+tests\selenium\test_selenium_functional.py:192: AssertionError
+- generated xml file: E:\CSE534\2616468650_SQA_Project\2616468650_CSE534_SQA_Assignment\test-results\selenium.xml -
+- Generated html report: file:///E:/CSE534/2616468650_SQA_Project/2616468650_CSE534_SQA_Assignment/test-results/selenium.html -
+=========================== short test summary info ===========================
+FAILED tests/selenium/test_selenium_functional.py::test_loan_interest_rate_upper_limit
+FAILED tests/selenium/test_selenium_functional.py::test_send_money_rejects_sub_cent_amount
+================== 2 failed, 13 passed in 106.65s (0:01:46) ===================

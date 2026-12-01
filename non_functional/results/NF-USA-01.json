@@ -1,0 +1,11 @@
+{
+  "messages": {
+    "transfer-empty": "Please select a From account.",
+    "payee-routing": "Routing number must be exactly 9 digits.",
+    "bill-empty": "Please select an account."
+  },
+  "check": "NF-USA-01",
+  "recorded_at": "2026-12-01T15:45:30",
+  "os": "Windows 11",
+  "python": "3.14.0"
+}

@@ -1,0 +1,11 @@
+{
+  "tab_order_until_username": [
+    "skip-to-content",
+    "login-username"
+  ],
+  "result": "login completed with keyboard only",
+  "check": "NF-A11Y-03",
+  "recorded_at": "2026-12-01T15:44:01",
+  "os": "Windows 11",
+  "python": "3.14.0"
+}

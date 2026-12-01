@@ -1,0 +1,9 @@
+{
+  "tool": "axe-core",
+  "url": "https://qaplayground.com/bank/login",
+  "violations": [],
+  "check": "NF-A11Y-01",
+  "recorded_at": "2026-12-01T15:43:55",
+  "os": "Windows 11",
+  "python": "3.14.0"
+}

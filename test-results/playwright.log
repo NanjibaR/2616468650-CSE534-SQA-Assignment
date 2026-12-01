@@ -1,0 +1,79 @@
+# playwright run started 2026-12-01 15:42:53
+============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0 -- E:\CSE534\2616468650_SQA_Project\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+metadata: {'Python': '3.14.0', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'cov': '7.1.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0'}}
+rootdir: E:\CSE534\2616468650_SQA_Project\2616468650_CSE534_SQA_Assignment
+configfile: pytest.ini
+plugins: cov-7.1.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0
+collecting ... collected 15 items
+
+tests/playwright/test_pw_functional.py::test_login_page_renders_form_and_test_credentials[chromium] PASSED [  6%]
+tests/playwright/test_pw_functional.py::test_valid_login_opens_personal_dashboard[chromium] PASSED [ 13%]
+tests/playwright/test_pw_functional.py::test_wrong_password_is_rejected[chromium] PASSED [ 20%]
+tests/playwright/test_pw_functional.py::test_required_field_validation_on_login[chromium] PASSED [ 26%]
+tests/playwright/test_pw_functional.py::test_locked_user_cannot_sign_in[chromium] PASSED [ 33%]
+tests/playwright/test_pw_functional.py::test_show_password_toggle[chromium] PASSED [ 40%]
+tests/playwright/test_pw_functional.py::test_transfer_workflow_savings_to_checking[chromium] PASSED [ 46%]
+tests/playwright/test_pw_functional.py::test_transfer_negative_amount_and_insufficient_funds[chromium] PASSED [ 53%]
+tests/playwright/test_pw_functional.py::test_add_new_payee_then_send_money[chromium] PASSED [ 60%]
+tests/playwright/test_pw_functional.py::test_schedule_future_bill_payment[chromium] PASSED [ 66%]
+tests/playwright/test_pw_functional.py::test_apply_for_student_loan[chromium] PASSED [ 73%]
+tests/playwright/test_pw_functional.py::test_transactions_search_and_filters[chromium] PASSED [ 80%]
+tests/playwright/test_pw_functional.py::test_logout_and_route_protection[chromium] PASSED [ 86%]
+tests/playwright/test_pw_functional.py::test_error_user_loan_total_matches_rows[chromium] FAILED [ 93%]
+tests/playwright/test_pw_functional.py::test_profile_rejects_empty_first_name[chromium] FAILED [100%]
+
+================================== FAILURES ===================================
+______________ test_error_user_loan_total_matches_rows[chromium] ______________
+
+app = <tests.playwright.pages.bank.BankApp object at 0x000001A8D5E251D0>
+
+    @pytest.mark.tc("PW-14")
+    @pytest.mark.defect("DEF-01")
+    def test_error_user_loan_total_matches_rows(app):
+        """'Total (Active/Pending)' must equal the sum of pending+approved loans ($39,300.00)."""
+        app.login.open()
+        app.login.login_as(settings.USERS["error"])
+        app.dashboard.wait_loaded()
+        app.loans.open()
+>       expect(app.loans.total).to_have_text("$39,300.00")
+E       AssertionError: Locator expected to have text '$39,300.00'
+E       Actual value: $24,300.00 
+E       Call log:
+E         - Expect "to_have_text" get_by_test_id("loan-history-total-value") with timeout 15000ms
+E         - waiting for get_by_test_id("loan-history-total-value")
+E           33 � locator resolved to <td data-testid="loan-history-total-value" class="px-4 py-3 text-right text-sm font-bold text-slate-900 tabular-nums dark:text-white">$24,300.00</td>
+E              - unexpected value "$24,300.00"
+E       
+E       Aria snapshot:
+E       - cell "$24,300.00"
+
+tests\playwright\test_pw_functional.py:183: AssertionError
+_______________ test_profile_rejects_empty_first_name[chromium] _______________
+
+bank = <tests.playwright.pages.bank.BankApp object at 0x000001A8D5E79CC0>
+
+    @pytest.mark.tc("PW-15")
+    @pytest.mark.defect("DEF-04")
+    def test_profile_rejects_empty_first_name(bank):
+        """Saving the profile with an empty First Name must show a validation error, not success."""
+        bank.profile.open()
+        bank.profile.edit(first_name="")
+        outcome = bank.tid("profile-save-success").or_(bank.tid("profile-error"))
+        expect(outcome).to_be_visible()                     # wait for whichever message appears
+>       assert outcome.get_attribute("data-testid") == "profile-error", \
+            f"empty first name accepted: {outcome.inner_text()!r}"
+E       AssertionError: empty first name accepted: 'Profile updated successfully.'
+E       assert 'profile-save-success' == 'profile-error'
+E         
+E         - profile-error
+E         + profile-save-success
+
+tests\playwright\test_pw_functional.py:194: AssertionError
+- generated xml file: E:\CSE534\2616468650_SQA_Project\2616468650_CSE534_SQA_Assignment\test-results\playwright.xml -
+- Generated html report: file:///E:/CSE534/2616468650_SQA_Project/2616468650_CSE534_SQA_Assignment/test-results/playwright.html -
+=========================== short test summary info ===========================
+FAILED tests/playwright/test_pw_functional.py::test_error_user_loan_total_matches_rows[chromium]
+FAILED tests/playwright/test_pw_functional.py::test_profile_rejects_empty_first_name[chromium]
+======================== 2 failed, 13 passed in 58.23s ========================

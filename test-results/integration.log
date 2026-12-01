@@ -1,0 +1,99 @@
+# integration run started 2026-12-01 15:39:50
+============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0 -- E:\CSE534\2616468650_SQA_Project\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+metadata: {'Python': '3.14.0', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'cov': '7.1.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0'}}
+rootdir: E:\CSE534\2616468650_SQA_Project\2616468650_CSE534_SQA_Assignment
+configfile: pytest.ini
+plugins: cov-7.1.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0
+collecting ... collected 19 items
+
+tests/integration/test_service_integration.py::test_transfer_written_by_api_is_read_back_by_transactions_query PASSED [  5%]
+tests/integration/test_service_integration.py::test_payee_created_in_one_component_used_by_send_money PASSED [ 10%]
+tests/integration/test_service_integration.py::test_rejected_loan_not_persisted_valid_loan_updates_total PASSED [ 15%]
+tests/integration/test_service_integration.py::test_user_data_is_isolated_and_reset_restores_seed PASSED [ 21%]
+tests/integration/test_ui_store_integration.py::test_ui_transfer_is_persisted_in_store[chromium] PASSED [ 26%]
+tests/integration/test_ui_store_integration.py::test_transfer_propagates_to_accounts_transactions_and_dashboard[chromium] PASSED [ 31%]
+tests/integration/test_ui_store_integration.py::test_send_money_shows_in_dashboard_recent_transactions[chromium] PASSED [ 36%]
+tests/integration/test_ui_store_integration.py::test_future_bill_does_not_touch_balance_or_history[chromium] PASSED [ 42%]
+tests/integration/test_ui_store_integration.py::test_loan_application_updates_history_and_total[chromium] PASSED [ 47%]
+tests/integration/test_ui_store_integration.py::test_rejected_transfer_leaves_store_unchanged[chromium] PASSED [ 52%]
+tests/integration/test_ui_store_integration.py::test_profile_change_persists_across_reload[chromium] PASSED [ 57%]
+tests/integration/test_ui_store_integration.py::test_logout_clears_session_in_store_and_guards_routes[chromium] PASSED [ 63%]
+tests/integration/test_ui_store_integration.py::test_session_lives_in_browser_storage_only[chromium] PASSED [ 68%]
+tests/integration/test_ui_store_integration.py::test_mark_all_notifications_read_updates_store_and_badge[chromium] PASSED [ 73%]
+tests/integration/test_ui_store_integration.py::test_reset_data_restores_seed_after_changes[chromium] PASSED [ 78%]
+tests/integration/test_ui_store_integration.py::test_bill_pay_default_date_uses_customer_local_date[chromium] FAILED [ 84%]
+tests/integration/test_ui_store_integration.py::test_dashboard_net_worth_equals_sum_of_stored_accounts[chromium-standard_user-$17,050.00] PASSED [ 89%]
+tests/integration/test_ui_store_integration.py::test_dashboard_net_worth_equals_sum_of_stored_accounts[chromium-overdraft_user-$907.82] PASSED [ 94%]
+tests/integration/test_ui_store_integration.py::test_error_user_loan_total_vs_oracle[chromium] FAILED [100%]
+
+================================== FAILURES ===================================
+________ test_bill_pay_default_date_uses_customer_local_date[chromium] ________
+
+browser = <Browser type=<BrowserType name=chromium executable_path=C:\Users\LENOVO\AppData\Local\ms-playwright\chromium-1255\chrome-win64\chrome.exe> version=159.0.8154.6>
+
+    @pytest.mark.tc("INT-16")
+    @pytest.mark.defect("DEF-06")
+    def test_bill_pay_default_date_uses_customer_local_date(browser):
+        """Browser clock fixed at 2026-12-01 20:00 UTC = 02:00 on 2 Dec in Dhaka.
+        Bill Pay's default/minimum date must be the customer's date 2026-12-02 (app uses UTC -> DEF-06)."""
+        context = browser.new_context(timezone_id="Asia/Dhaka")
+        page = context.new_page()
+        page.clock.set_fixed_time("2026-12-01T20:00:00Z")
+        app = BankApp(page)
+        app.login.open()
+        app.login.login_as(STD)
+        app.dashboard.wait_loaded()
+        app.bills.open()
+        field = app.tid("bill-payment-date-input")
+        expect(field).to_be_visible()
+        shown, minimum = field.input_value(), field.get_attribute("min")
+        context.close()
+        expected = date(2026, 12, 2).isoformat()
+>       assert (shown, minimum) == (expected, expected), f"app shows {shown} (min {minimum}); customer date is {expected}"
+E       AssertionError: app shows 2026-12-01 (min 2026-12-01); customer date is 2026-12-02
+E       assert ('2026-12-01', '2026-12-01') == ('2026-12-02', '2026-12-02')
+E         
+E         At index 0 diff: '2026-12-01' != '2026-12-02'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E         -     '2026-12-02',
+E         ?               ^...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests\integration\test_ui_store_integration.py:202: AssertionError
+_______________ test_error_user_loan_total_vs_oracle[chromium] ________________
+
+app = <tests.playwright.pages.bank.BankApp object at 0x0000023AA05ED230>
+
+    @pytest.mark.tc("INT-18")
+    @pytest.mark.defect("DEF-01")
+    def test_error_user_loan_total_vs_oracle(app):
+        """error_user: UI 'Total (Active/Pending)' must equal the oracle computed from the stored loans."""
+        app.login.open()
+        app.login.login_as(settings.USERS["error"])
+        app.dashboard.wait_loaded()
+        app.loans.open()
+        loans = read_store(app.page)["loanApplications"][settings.USERS["error"]]
+>       expect(app.loans.total).to_have_text(format_currency(active_loan_total(loans)))
+E       AssertionError: Locator expected to have text '$39,300.00'
+E       Actual value: $24,300.00 
+E       Call log:
+E         - Expect "to_have_text" get_by_test_id("loan-history-total-value") with timeout 15000ms
+E         - waiting for get_by_test_id("loan-history-total-value")
+E           33 � locator resolved to <td data-testid="loan-history-total-value" class="px-4 py-3 text-right text-sm font-bold text-slate-900 tabular-nums dark:text-white">$24,300.00</td>
+E              - unexpected value "$24,300.00"
+E       
+E       Aria snapshot:
+E       - cell "$24,300.00"
+
+tests\integration\test_ui_store_integration.py:226: AssertionError
+- generated xml file: E:\CSE534\2616468650_SQA_Project\2616468650_CSE534_SQA_Assignment\test-results\integration.xml -
+- Generated html report: file:///E:/CSE534/2616468650_SQA_Project/2616468650_CSE534_SQA_Assignment/test-results/integration.html -
+=========================== short test summary info ===========================
+FAILED tests/integration/test_ui_store_integration.py::test_bill_pay_default_date_uses_customer_local_date[chromium]
+FAILED tests/integration/test_ui_store_integration.py::test_error_user_loan_total_vs_oracle[chromium]
+=================== 2 failed, 17 passed in 73.47s (0:01:13) ===================

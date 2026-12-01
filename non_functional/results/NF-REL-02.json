@@ -1,0 +1,12 @@
+{
+  "transfers": 5,
+  "final_balances": {
+    "acc-checking-1": 4300,
+    "acc-savings-1": 12750
+  },
+  "new_rows": 10,
+  "check": "NF-REL-02",
+  "recorded_at": "2026-12-01T15:45:18",
+  "os": "Windows 11",
+  "python": "3.14.0"
+}

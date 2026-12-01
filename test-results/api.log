@@ -1,0 +1,84 @@
+# api run started 2026-12-01 15:39:35
+============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0 -- E:\CSE534\2616468650_SQA_Project\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+metadata: {'Python': '3.14.0', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'cov': '7.1.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0'}}
+rootdir: E:\CSE534\2616468650_SQA_Project\2616468650_CSE534_SQA_Assignment
+configfile: pytest.ini
+plugins: cov-7.1.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0
+collecting ... collected 53 items
+
+tests/api/test_auth_accounts_api.py::test_health_endpoint PASSED         [  1%]
+tests/api/test_auth_accounts_api.py::test_login_success_returns_token PASSED [  3%]
+tests/api/test_auth_accounts_api.py::test_login_wrong_password_401_generic_message PASSED [  5%]
+tests/api/test_auth_accounts_api.py::test_login_locked_user_403 PASSED   [  7%]
+tests/api/test_auth_accounts_api.py::test_login_missing_fields_400[payload0-Please enter your username.] PASSED [  9%]
+tests/api/test_auth_accounts_api.py::test_login_missing_fields_400[payload1-Please enter your password.] PASSED [ 11%]
+tests/api/test_auth_accounts_api.py::test_login_malformed_json_400 PASSED [ 13%]
+tests/api/test_auth_accounts_api.py::test_accounts_require_authentication PASSED [ 15%]
+tests/api/test_auth_accounts_api.py::test_get_accounts_schema_and_seed_balances PASSED [ 16%]
+tests/api/test_auth_accounts_api.py::test_get_single_account_and_404 PASSED [ 18%]
+tests/api/test_auth_accounts_api.py::test_overdraft_user_account_flags PASSED [ 20%]
+tests/api/test_live_site_http.py::test_bank_routes_return_200_html[/bank/login] PASSED [ 22%]
+tests/api/test_live_site_http.py::test_bank_routes_return_200_html[/bank/forgot-password] PASSED [ 24%]
+tests/api/test_live_site_http.py::test_bank_routes_return_200_html[/bank/dashboard] PASSED [ 26%]
+tests/api/test_live_site_http.py::test_bank_routes_return_200_html[/bank/transfer] PASSED [ 28%]
+tests/api/test_live_site_http.py::test_bank_routes_return_200_html[/bank/send-money] PASSED [ 30%]
+tests/api/test_live_site_http.py::test_bank_routes_return_200_html[/bank/bill-pay] PASSED [ 32%]
+tests/api/test_live_site_http.py::test_bank_routes_return_200_html[/bank/transactions] PASSED [ 33%]
+tests/api/test_live_site_http.py::test_bank_routes_return_200_html[/bank/apply-loan] PASSED [ 35%]
+tests/api/test_live_site_http.py::test_unknown_route_returns_404 PASSED  [ 37%]
+tests/api/test_live_site_http.py::test_head_request_supported PASSED     [ 39%]
+tests/api/test_live_site_http.py::test_post_to_page_route_rejected_with_405 PASSED [ 41%]
+tests/api/test_live_site_http.py::test_robots_and_sitemap_content_types PASSED [ 43%]
+tests/api/test_live_site_http.py::test_static_bundles_served_with_immutable_caching PASSED [ 45%]
+tests/api/test_live_site_http.py::test_clickjacking_and_mime_sniffing_protection_headers FAILED [ 47%]
+tests/api/test_live_site_http.py::test_login_page_response_time_under_2s PASSED [ 49%]
+tests/api/test_money_movement_api.py::test_create_transfer_201_and_state_change PASSED [ 50%]
+tests/api/test_money_movement_api.py::test_transfer_invalid_amount_400_no_state_change[0] PASSED [ 52%]
+tests/api/test_money_movement_api.py::test_transfer_invalid_amount_400_no_state_change[-5] PASSED [ 54%]
+tests/api/test_money_movement_api.py::test_transfer_invalid_amount_400_no_state_change[abc] PASSED [ 56%]
+tests/api/test_money_movement_api.py::test_transfer_invalid_amount_400_no_state_change[None] PASSED [ 58%]
+tests/api/test_money_movement_api.py::test_transfer_boundary_exact_balance_and_one_cent_over PASSED [ 60%]
+tests/api/test_money_movement_api.py::test_transfer_unknown_account_404_and_missing_field_400 PASSED [ 62%]
+tests/api/test_money_movement_api.py::test_transfer_sub_cent_amount_rejected PASSED [ 64%]
+tests/api/test_money_movement_api.py::test_frozen_user_transfer_forbidden PASSED [ 66%]
+tests/api/test_money_movement_api.py::test_transactions_filter_and_pagination PASSED [ 67%]
+tests/api/test_money_movement_api.py::test_transactions_invalid_query_params_400[params0] PASSED [ 69%]
+tests/api/test_money_movement_api.py::test_transactions_invalid_query_params_400[params1] PASSED [ 71%]
+tests/api/test_money_movement_api.py::test_transactions_invalid_query_params_400[params2] PASSED [ 73%]
+tests/api/test_money_movement_api.py::test_transactions_invalid_query_params_400[params3] PASSED [ 75%]
+tests/api/test_money_movement_api.py::test_payee_crud_create_list_delete PASSED [ 77%]
+tests/api/test_money_movement_api.py::test_payee_validation_boundaries[routingNumber-12345678-Routing number must be exactly 9 digits.] PASSED [ 79%]
+tests/api/test_money_movement_api.py::test_payee_validation_boundaries[accountNumber-1234567-Account number must be 8\u201317 digits.] PASSED [ 81%]
+tests/api/test_money_movement_api.py::test_payee_validation_boundaries[accountNumber-123456789012345678-Account number must be 8\u201317 digits.] PASSED [ 83%]
+tests/api/test_money_movement_api.py::test_payee_validation_boundaries[name--Please enter the payee name.] PASSED [ 84%]
+tests/api/test_money_movement_api.py::test_bill_payment_past_date_and_bad_date_format PASSED [ 86%]
+tests/api/test_money_movement_api.py::test_future_bill_scheduled_without_debit PASSED [ 88%]
+tests/api/test_money_movement_api.py::test_loan_application_and_active_total PASSED [ 90%]
+tests/api/test_money_movement_api.py::test_loan_validation_400[override0-Loan amount cannot exceed $250,000.] PASSED [ 92%]
+tests/api/test_money_movement_api.py::test_loan_validation_400[override1-Interest rate cannot exceed 36%.] PASSED [ 94%]
+tests/api/test_money_movement_api.py::test_loan_validation_400[override2-Please select a loan type.] PASSED [ 96%]
+tests/api/test_money_movement_api.py::test_wrong_method_405_with_allow_header PASSED [ 98%]
+tests/api/test_money_movement_api.py::test_security_and_cache_headers PASSED [100%]
+
+================================== FAILURES ===================================
+___________ test_clickjacking_and_mime_sniffing_protection_headers ____________
+
+    @pytest.mark.tc("API-33")
+    @pytest.mark.defect("DEF-11")
+    def test_clickjacking_and_mime_sniffing_protection_headers():
+        """Banking pages should send X-Frame-Options/CSP frame-ancestors and X-Content-Type-Options.
+        Observed missing on 2026-11-27 -> DEF-11."""
+        h = get("/bank/login").headers
+        frame_protected = "X-Frame-Options" in h or "frame-ancestors" in h.get("Content-Security-Policy", "")
+>       assert frame_protected, "no X-Frame-Options / CSP frame-ancestors header"
+E       AssertionError: no X-Frame-Options / CSP frame-ancestors header
+E       assert False
+
+tests\api\test_live_site_http.py:87: AssertionError
+- generated xml file: E:\CSE534\2616468650_SQA_Project\2616468650_CSE534_SQA_Assignment\test-results\api.xml -
+- Generated html report: file:///E:/CSE534/2616468650_SQA_Project/2616468650_CSE534_SQA_Assignment/test-results/api.html -
+=========================== short test summary info ===========================
+FAILED tests/api/test_live_site_http.py::test_clickjacking_and_mime_sniffing_protection_headers
+======================== 1 failed, 52 passed in 13.36s ========================

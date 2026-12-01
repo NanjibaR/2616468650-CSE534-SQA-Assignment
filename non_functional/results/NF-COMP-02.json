@@ -1,0 +1,9 @@
+{
+  "engine": "firefox",
+  "version": "159.0",
+  "result": "workflow completed",
+  "check": "NF-COMP-02",
+  "recorded_at": "2026-12-01T15:45:44",
+  "os": "Windows 11",
+  "python": "3.14.0"
+}
