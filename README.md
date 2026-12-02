@@ -2,7 +2,7 @@
 
 
 **Application under test:** SecureBank, QA Playground : <https://qaplayground.com/bank/login>
-**Student:** Nanjiba Rahman Dristy
+**Name:** Nanjiba Rahman Dristy
 **Student ID:** 2616468650
 **Course:** Software Quality Assurance (CSE534)
 **Language / tools:** Python · pytest · requests · Selenium WebDriver 4 · Playwright · Flask · axe-core
