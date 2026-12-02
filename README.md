@@ -1,21 +1,24 @@
 # SecureBank QA Project: Comprehensive Software Testing & Quality Evaluation
 
 
-**Application under test:** SecureBank, QA Playground : <https://qaplayground.com/bank/login>
+**Application under test:** SecureBank QA Playground : <https://qaplayground.com/bank/login>
 **Name:** Nanjiba Rahman Dristy
 **Student ID:** 2616468650
 **Course:** Software Quality Assurance (CSE534)
-**Language / tools:** Python · pytest · requests · Selenium WebDriver 4 · Playwright · Flask · axe-core
+**Language & tools:** Python · pytest · requests · Selenium WebDriver 4 · Playwright · Flask · axe-core
 
 
-| Suite | Folder | Test IDs | pytest cases | 
-|---|---|---|---|---|
-| Unit | `tests/unit` | 76 (UT-01…76) | 120 |
-| API | `tests/api` | 34 (API-01…34) | 53 | 
-| Integration | `tests/integration` | 18 (INT-01…18) | 19 |
-| Selenium functional | `tests/selenium` | 15 (SE-01…15) | 15 |
-| Playwright functional | `tests/playwright` | 15 (PW-01…15) | 15 |
-| Non-functional | `non_functional` | 18 checks, 5 attributes | 20 |
+
+
+Suite	                     Folder	       Test IDs	     cases
+Unit	                     tests/unit      76 (UT-01…76)	   120
+API	                     tests/api	    34 (API-01…34)	53
+Integration	             tests/selenium    18 (INT-01…18)	19
+Selenium functional	 tests/integration    15 (SE-01…15)	   15
+Playwright functional   tests/playwright   15 (PW-01…15)	   15
+Non-functional	         non_functional,    18 checks        20
+                         5 attributes
+
 
 ---
 
