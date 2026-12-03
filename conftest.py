@@ -59,14 +59,6 @@ def _tag_and_gate(request, record_property):
     if node.get_closest_marker("live") and not _check_site():
         pytest.skip(f"Live site {settings.BASE_URL} not reachable from this machine")
 
-def pause_between_tests():
-    yield
-    time.sleep(1)
-def browser_context_args(browser_context_args):
-    return {
-        **browser_context_args,
-        "slow_mo": 2000}
-
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):
     outcome = yield
