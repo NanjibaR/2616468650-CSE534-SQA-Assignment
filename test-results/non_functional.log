@@ -1,4 +1,4 @@
-# non_functional run started 2026-12-01 15:43:52
+# non_functional run started 2026-12-05 22:45:45
 ============================= test session starts =============================
 platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0 -- E:\CSE534\2616468650_SQA_Project\.venv\Scripts\python.exe
 cachedir: .pytest_cache
@@ -32,7 +32,7 @@ non_functional/test_compatibility.py::test_core_workflow_on_browser_engine[webki
 ================================== FAILURES ===================================
 ______________ test_form_fields_have_accessible_names[chromium] _______________
 
-bank = <tests.playwright.pages.bank.BankApp object at 0x00000173FE4410F0>
+bank = <tests.playwright.pages.bank.BankApp object at 0x000001D2382DC3E0>
 
     @pytest.mark.tc("NF-A11Y-04")
     def test_form_fields_have_accessible_names(bank):
@@ -58,4 +58,4 @@ non_functional\test_accessibility.py:84: AssertionError
 - Generated html report: file:///E:/CSE534/2616468650_SQA_Project/2616468650_CSE534_SQA_Assignment/test-results/non_functional.html -
 =========================== short test summary info ===========================
 FAILED non_functional/test_accessibility.py::test_form_fields_have_accessible_names[chromium]
-================== 1 failed, 19 passed in 116.82s (0:01:56) ===================
+================== 1 failed, 19 passed in 151.43s (0:02:31) ===================

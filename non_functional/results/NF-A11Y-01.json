@@ -3,7 +3,7 @@
   "url": "https://qaplayground.com/bank/login",
   "violations": [],
   "check": "NF-A11Y-01",
-  "recorded_at": "2026-12-01T15:43:55",
+  "recorded_at": "2026-12-05T22:45:49",
   "os": "Windows 11",
   "python": "3.14.0"
 }

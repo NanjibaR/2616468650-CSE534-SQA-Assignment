@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Student** | Nanjiba Rahman Dristy |
+| **Name** | Nanjiba Rahman Dristy |
 | **Student ID** | 2616468650 |
 | **Course** | CSE534 - Software Quality Assurance |
 | **Application under test** | SecureBank (QA Playground Bank Demo) - <https://qaplayground.com/bank/login> |
@@ -238,7 +238,23 @@ Notes:
 | Defect register | `defect-register.xlsx` |
 | Test plan / final report | `TestPlan.pdf`, `FinalReport.pdf` |
 
-## 10. Troubleshooting
+## 10. Commands to reproduce the results
+
+ * python -m venv .venv
+ * .venv\Scripts\Activate.ps1
+ * python -m pip install -r requirements.txt
+ *	python -m playwright install
+ * python -m pytest tests/unit -v --cov=src/securebank --cov-branch --cov-report=term --cov-report=html:test-results/coverage_html
+ * python -m pytest tests/api -v
+ * python -m pytest tests/integration -v
+ * $env:SELENIUM_HEADED="1"; python -m pytest tests/selenium -v
+ * python -m pytest tests/playwright -v --headed --slowmo 400
+ * python -m pytest non_functional -v
+ * python run_all.py --headed
+ * python run_all.py --reports-only
+
+
+## 11. Troubleshooting
 
 | Problem | Fix |
 |---|---|
@@ -249,13 +265,13 @@ Notes:
 | Live tests skipped | Check the internet connection and that https://qaplayground.com/bank/login opens in a browser. |
 | Many browser tests time out | Slow network: raise the waits, e.g. `$env:PW_TIMEOUT_MS="30000"; $env:SEL_TIMEOUT_S="30"`. |
 
-## 11. Ethics and credentials
+## 12. Ethics and credentials
 
 * Only the public demo accounts printed on the SecureBank login page are used; no real personal data is entered.
 * No load, stress or security attacks are run against the public site. Performance checks are single page loads and short repeated sequences (10 repetitions at most).
 * Reports and logs never print password values.
 
-## 12. Attribution
+## 13. Attribution
 
 * Application under test: SecureBank demo by QA Playground (https://qaplayground.com). This project contains only my own test code, the reference model and the setup instructions, not the application's source.
 * Tools: pytest, pytest-cov, pytest-html, requests, Flask, Selenium, Playwright, axe-core (via axe-playwright-python), openpyxl.

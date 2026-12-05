@@ -18,7 +18,7 @@ blockquote { border-left: 4px solid #c9b8ec; margin: 8px 0; padding: 4px 10px; c
 img { max-width: 100%; border: 1px solid #ccc; margin: 4px 0 10px; }
 </style></head><body><h1>Final QA Report: SecureBank (QA Playground Bank Demo)</h1>
 <p><strong>Comprehensive Software Testing and Quality Evaluation</strong></p>
-<p><strong>Course:</strong> Software Quality Assurance · <strong>Student:</strong> Nanjiba Rahman Dristy (2616468650) · <strong>Report generated from test results on:</strong> 02 December 2026, 03:05</p>
+<p><strong>Course:</strong> Software Quality Assurance · <strong>Student:</strong> Your Name (StudentID) · <strong>Report generated from test results on:</strong> 05 December 2026, 22:48</p>
 <hr />
 <h2>1. Executive summary</h2>
 <p>SecureBank is QA Playground's practice online-banking application (https://qaplayground.com/bank). I tested it at six levels: unit, API, integration, Selenium functional, Playwright functional and non-functional. Across all suites <strong>242 test cases</strong> were planned. <strong>242</strong> were executed (<strong>execution rate 100.0%</strong>), and <strong>234</strong> of them passed (<strong>pass rate 96.7%</strong>). Testing found <strong>11 distinct defects</strong>: 2 High, 5 Medium and 4 Low severity. The most important are:</p>
@@ -338,28 +338,28 @@ img { max-width: 100%; border: 1px solid #ccc; margin: 4px 0 10px; }
 <td>performance</td>
 <td>Login page DOMContentLoaded and load event, median of 5 cold loads &lt; 3,000 ms.</td>
 <td>Pass</td>
-<td>{"metric": "login page timings (ms)", "domContentLoaded": {"runs": 5, "min": 244, "median": 249, "max": 529}, "load": {"runs": 5, "min": 244, "median": 252, "max": 561}, "threshold_ms": 3000}</td>
+<td>{"metric": "login page timings (ms)", "domContentLoaded": {"runs": 5, "min": 161, "median": 1083, "max": 2639}, "load": {"runs": 5, "min": 163, "median": 1084, "max": 2640}, "threshold_ms": 3000}</td>
 </tr>
 <tr>
 <td>NF-PERF-02</td>
 <td>performance</td>
 <td>Time from clicking Sign In until the net-worth card is visible, median of 3 runs &lt; 3,000 ms.</td>
 <td>Pass</td>
-<td>{"metric": "sign-in to dashboard ready (ms)", "timings": {"runs": 3, "min": 970, "median": 1535, "max": 1590}, "threshold_ms": 3000}</td>
+<td>{"metric": "sign-in to dashboard ready (ms)", "timings": {"runs": 3, "min": 1242, "median": 1248, "max": 1787}, "threshold_ms": 3000}</td>
 </tr>
 <tr>
 <td>NF-PERF-03</td>
 <td>performance</td>
 <td>Sidebar navigation to each of 9 pages until its main component is visible: every page &lt; 2,000 ms.</td>
 <td>Pass</td>
-<td>{"metric": "client-side navigation (ms)", "per_page": {"accounts": 420, "transfer": 403, "send-money": 399, "bill-pay": 390, "transactions": 380, "apply-loan": 965, "notifications": 56, "profile": 81, "dashboard": 102},</td>
+<td>{"metric": "client-side navigation (ms)", "per_page": {"accounts": 309, "transfer": 534, "send-money": 547, "bill-pay": 363, "transactions": 336, "apply-loan": 300, "notifications": 319, "profile": 298, "dashboard": 328}</td>
 </tr>
 <tr>
 <td>NF-PERF-04</td>
 <td>performance</td>
 <td>slow_user (simulated 2.5 s backend delay): dashboard must still be usable within 5,000 ms.</td>
 <td>Pass</td>
-<td>{"metric": "slow_user sign-in to dashboard (ms)", "elapsed_ms": 3830, "configured_delay_ms": 2500, "threshold_ms": 5000}</td>
+<td>{"metric": "slow_user sign-in to dashboard (ms)", "elapsed_ms": 3716, "configured_delay_ms": 2500, "threshold_ms": 5000}</td>
 </tr>
 <tr>
 <td>NF-REL-01</td>
@@ -394,7 +394,7 @@ img { max-width: 100%; border: 1px solid #ccc; margin: 4px 0 10px; }
 <td>usability</td>
 <td>Heuristic 'error prevention': review dialog lists From/To/Amount; Cancel keeps data and moves no money.</td>
 <td>Pass</td>
-<td>{"review_summary": "From | High-Yield Savings | To | Everyday Checking | Amount | $75.00 | Date | 2026-12-01"}</td>
+<td>{"review_summary": "From | High-Yield Savings | To | Everyday Checking | Amount | $75.00 | Date | 2026-12-05"}</td>
 </tr>
 <tr>
 <td>NF-COMP-01</td>

@@ -1,4 +1,4 @@
-# playwright run started 2026-12-01 15:42:53
+# playwright run started 2026-12-05 22:44:10
 ============================= test session starts =============================
 platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0 -- E:\CSE534\2616468650_SQA_Project\.venv\Scripts\python.exe
 cachedir: .pytest_cache
@@ -27,7 +27,7 @@ tests/playwright/test_pw_functional.py::test_profile_rejects_empty_first_name[ch
 ================================== FAILURES ===================================
 ______________ test_error_user_loan_total_matches_rows[chromium] ______________
 
-app = <tests.playwright.pages.bank.BankApp object at 0x000001A8D5E251D0>
+app = <tests.playwright.pages.bank.BankApp object at 0x000002789758D1D0>
 
     @pytest.mark.tc("PW-14")
     @pytest.mark.defect("DEF-01")
@@ -52,7 +52,7 @@ E       - cell "$24,300.00"
 tests\playwright\test_pw_functional.py:183: AssertionError
 _______________ test_profile_rejects_empty_first_name[chromium] _______________
 
-bank = <tests.playwright.pages.bank.BankApp object at 0x000001A8D5E79CC0>
+bank = <tests.playwright.pages.bank.BankApp object at 0x00000278975DDCC0>
 
     @pytest.mark.tc("PW-15")
     @pytest.mark.defect("DEF-04")
@@ -76,4 +76,4 @@ tests\playwright\test_pw_functional.py:194: AssertionError
 =========================== short test summary info ===========================
 FAILED tests/playwright/test_pw_functional.py::test_error_user_loan_total_matches_rows[chromium]
 FAILED tests/playwright/test_pw_functional.py::test_profile_rejects_empty_first_name[chromium]
-======================== 2 failed, 13 passed in 58.23s ========================
+=================== 2 failed, 13 passed in 92.77s (0:01:32) ===================

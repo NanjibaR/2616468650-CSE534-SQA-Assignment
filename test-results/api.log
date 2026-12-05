@@ -1,4 +1,4 @@
-# api run started 2026-12-01 15:39:35
+# api run started 2026-12-05 22:40:20
 ============================= test session starts =============================
 platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0 -- E:\CSE534\2616468650_SQA_Project\.venv\Scripts\python.exe
 cachedir: .pytest_cache
@@ -81,4 +81,4 @@ tests\api\test_live_site_http.py:87: AssertionError
 - Generated html report: file:///E:/CSE534/2616468650_SQA_Project/2616468650_CSE534_SQA_Assignment/test-results/api.html -
 =========================== short test summary info ===========================
 FAILED tests/api/test_live_site_http.py::test_clickjacking_and_mime_sniffing_protection_headers
-======================== 1 failed, 52 passed in 13.36s ========================
+======================== 1 failed, 52 passed in 10.70s ========================

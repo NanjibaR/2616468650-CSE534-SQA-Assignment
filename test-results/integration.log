@@ -1,4 +1,4 @@
-# integration run started 2026-12-01 15:39:50
+# integration run started 2026-12-05 22:40:32
 ============================= test session starts =============================
 platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0 -- E:\CSE534\2616468650_SQA_Project\.venv\Scripts\python.exe
 cachedir: .pytest_cache
@@ -67,7 +67,7 @@ E         ...Full output truncated, use '-vv' to show
 tests\integration\test_ui_store_integration.py:202: AssertionError
 _______________ test_error_user_loan_total_vs_oracle[chromium] ________________
 
-app = <tests.playwright.pages.bank.BankApp object at 0x0000023AA05ED230>
+app = <tests.playwright.pages.bank.BankApp object at 0x0000021FCA516A90>
 
     @pytest.mark.tc("INT-18")
     @pytest.mark.defect("DEF-01")
@@ -96,4 +96,4 @@ tests\integration\test_ui_store_integration.py:226: AssertionError
 =========================== short test summary info ===========================
 FAILED tests/integration/test_ui_store_integration.py::test_bill_pay_default_date_uses_customer_local_date[chromium]
 FAILED tests/integration/test_ui_store_integration.py::test_error_user_loan_total_vs_oracle[chromium]
-=================== 2 failed, 17 passed in 73.47s (0:01:13) ===================
+=================== 2 failed, 17 passed in 99.76s (0:01:39) ===================

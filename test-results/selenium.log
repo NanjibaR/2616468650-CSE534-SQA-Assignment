@@ -1,4 +1,4 @@
-# selenium run started 2026-12-01 15:41:05
+# selenium run started 2026-12-05 22:42:14
 ============================= test session starts =============================
 platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0 -- E:\CSE534\2616468650_SQA_Project\.venv\Scripts\python.exe
 cachedir: .pytest_cache
@@ -27,7 +27,7 @@ tests/selenium/test_selenium_functional.py::test_send_money_rejects_sub_cent_amo
 ================================== FAILURES ===================================
 _____________________ test_loan_interest_rate_upper_limit _____________________
 
-logged_in = <selenium.webdriver.chrome.webdriver.WebDriver (session="d9f9774faf293e4cdf94cfc50d591927")>
+logged_in = <selenium.webdriver.chrome.webdriver.WebDriver (session="723bbec344037c7405a343fe6d013908")>
 
     @pytest.mark.tc("SE-14")
     @pytest.mark.defect("DEF-02")
@@ -49,7 +49,7 @@ E         + loan-confirm-dialog
 tests\selenium\test_selenium_functional.py:179: AssertionError
 ___________________ test_send_money_rejects_sub_cent_amount ___________________
 
-logged_in = <selenium.webdriver.chrome.webdriver.WebDriver (session="ad71c6d31eb72c055cd926561b45d9df")>
+logged_in = <selenium.webdriver.chrome.webdriver.WebDriver (session="fca7b648a7e28e67429c6bb0fc505d3a")>
 
     @pytest.mark.tc("SE-15")
     @pytest.mark.defect("DEF-03")
@@ -74,4 +74,4 @@ tests\selenium\test_selenium_functional.py:192: AssertionError
 =========================== short test summary info ===========================
 FAILED tests/selenium/test_selenium_functional.py::test_loan_interest_rate_upper_limit
 FAILED tests/selenium/test_selenium_functional.py::test_send_money_rejects_sub_cent_amount
-================== 2 failed, 13 passed in 106.65s (0:01:46) ===================
+================== 2 failed, 13 passed in 114.42s (0:01:54) ===================

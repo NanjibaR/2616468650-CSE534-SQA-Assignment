@@ -1,4 +1,4 @@
-# unit run started 2026-12-01 15:39:33
+# unit run started 2026-12-05 22:40:15
 ============================= test session starts =============================
 platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0 -- E:\CSE534\2616468650_SQA_Project\.venv\Scripts\python.exe
 cachedir: .pytest_cache
@@ -148,4 +148,4 @@ TOTAL                            407     17    124      9    94%
 Coverage HTML written to dir E:\CSE534\2616468650_SQA_Project\2616468650_CSE534_SQA_Assignment\test-results\coverage_html
 Coverage XML written to file E:\CSE534\2616468650_SQA_Project\2616468650_CSE534_SQA_Assignment\test-results\coverage.xml
 - Generated html report: file:///E:/CSE534/2616468650_SQA_Project/2616468650_CSE534_SQA_Assignment/test-results/unit.html -
-============================= 120 passed in 0.75s =============================
+============================= 120 passed in 1.46s =============================

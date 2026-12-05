@@ -1,4 +1,4 @@
-# Test execution summary — generated 02 December 2026, 03:05
+# Test execution summary — generated 05 December 2026, 22:48
 
 
 
@@ -58,15 +58,15 @@ Unit-test coverage of `src/securebank`: line 95.8%, branch 89.5%
 | NF-A11Y-06 | accessibility | WCAG 2.4.1 / 3.1.1: first Tab stop is 'Skip to content'; <html lang='en'>. | Pass | {"first_tab_stop": "Skip to content", "html_lang": "en"} |
 | NF-COMP-04 | compatibility | 375x812 (iPhone-size): hamburger menu is shown, opens navigation, Transfer page is reachable. | Pass | {"viewport": "375x812", "horizontal_overflow_px": 0} |
 | NF-COMP-05 | compatibility | 768x1024 (tablet): every money-movement form fits the width (no horizontal scrolling). | Pass | {"viewport": "768x1024", "horizontal_overflow_px": {"transfer": 0, "send-money": 0, "bill-pay": 0, "transactions": 0}} |
-| NF-PERF-01 | performance | Login page DOMContentLoaded and load event, median of 5 cold loads < 3,000 ms. | Pass | {"metric": "login page timings (ms)", "domContentLoaded": {"runs": 5, "min": 244, "median": 249, "max": 529}, "load": {"runs": 5, "min": 244, "median": 252, "max": 561}, "threshold_ms": 3000} |
-| NF-PERF-02 | performance | Time from clicking Sign In until the net-worth card is visible, median of 3 runs < 3,000 ms. | Pass | {"metric": "sign-in to dashboard ready (ms)", "timings": {"runs": 3, "min": 970, "median": 1535, "max": 1590}, "threshold_ms": 3000} |
-| NF-PERF-03 | performance | Sidebar navigation to each of 9 pages until its main component is visible: every page < 2,000 ms. | Pass | {"metric": "client-side navigation (ms)", "per_page": {"accounts": 420, "transfer": 403, "send-money": 399, "bill-pay": 390, "transactions": 380, "apply-loan": 965, "notifications": 56, "profile": 81, "dashboard": 102},  |
-| NF-PERF-04 | performance | slow_user (simulated 2.5 s backend delay): dashboard must still be usable within 5,000 ms. | Pass | {"metric": "slow_user sign-in to dashboard (ms)", "elapsed_ms": 3830, "configured_delay_ms": 2500, "threshold_ms": 5000} |
+| NF-PERF-01 | performance | Login page DOMContentLoaded and load event, median of 5 cold loads < 3,000 ms. | Pass | {"metric": "login page timings (ms)", "domContentLoaded": {"runs": 5, "min": 161, "median": 1083, "max": 2639}, "load": {"runs": 5, "min": 163, "median": 1084, "max": 2640}, "threshold_ms": 3000} |
+| NF-PERF-02 | performance | Time from clicking Sign In until the net-worth card is visible, median of 3 runs < 3,000 ms. | Pass | {"metric": "sign-in to dashboard ready (ms)", "timings": {"runs": 3, "min": 1242, "median": 1248, "max": 1787}, "threshold_ms": 3000} |
+| NF-PERF-03 | performance | Sidebar navigation to each of 9 pages until its main component is visible: every page < 2,000 ms. | Pass | {"metric": "client-side navigation (ms)", "per_page": {"accounts": 309, "transfer": 534, "send-money": 547, "bill-pay": 363, "transactions": 336, "apply-loan": 300, "notifications": 319, "profile": 298, "dashboard": 328} |
+| NF-PERF-04 | performance | slow_user (simulated 2.5 s backend delay): dashboard must still be usable within 5,000 ms. | Pass | {"metric": "slow_user sign-in to dashboard (ms)", "elapsed_ms": 3716, "configured_delay_ms": 2500, "threshold_ms": 5000} |
 | NF-REL-01 | reliability | 10 consecutive login/logout cycles: 0 failures allowed. | Pass | {"cycles": 10, "failures": 0, "details": []} |
 | NF-REL-02 | reliability | 5 x $10 savings->checking: balances end exactly at 4,300 / 12,750 with 10 new rows (no drift/duplicates). | Pass | {"transfers": 5, "final_balances": {"acc-checking-1": 4300, "acc-savings-1": 12750}, "new_rows": 10} |
 | NF-REL-03 | reliability | 10 reloads of the dashboard: same net worth and same 5 recent rows every time. | Pass | {"reloads": 10, "distinct_states": 1} |
 | NF-USA-01 | usability | Heuristic 'help users recover from errors': each validation message names the field to fix. | Pass | {"messages": {"transfer-empty": "Please select a From account.", "payee-routing": "Routing number must be exactly 9 digits.", "bill-empty": "Please select an account."}} |
-| NF-USA-02 | usability | Heuristic 'error prevention': review dialog lists From/To/Amount; Cancel keeps data and moves no money. | Pass | {"review_summary": "From \| High-Yield Savings \| To \| Everyday Checking \| Amount \| $75.00 \| Date \| 2026-12-01"} |
+| NF-USA-02 | usability | Heuristic 'error prevention': review dialog lists From/To/Amount; Cancel keeps data and moves no money. | Pass | {"review_summary": "From \| High-Yield Savings \| To \| Everyday Checking \| Amount \| $75.00 \| Date \| 2026-12-05"} |
 | NF-COMP-01 | compatibility | Login + dashboard + transfer workflow completes on Chromium, Firefox and WebKit (Safari engine). | Pass | {"engine": "chromium", "version": "159.0.8154.6", "result": "workflow completed"} |
 | NF-COMP-02 | compatibility | Login + dashboard + transfer workflow completes on Chromium, Firefox and WebKit (Safari engine). | Pass | {"engine": "firefox", "version": "159.0", "result": "workflow completed"} |
 | NF-COMP-03 | compatibility | Login + dashboard + transfer workflow completes on Chromium, Firefox and WebKit (Safari engine). | Pass | {"engine": "webkit", "version": "27.2", "result": "workflow completed"} |

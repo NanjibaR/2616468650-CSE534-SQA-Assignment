@@ -1,10 +1,10 @@
 {
   "metric": "slow_user sign-in to dashboard (ms)",
-  "elapsed_ms": 3830,
+  "elapsed_ms": 3716,
   "configured_delay_ms": 2500,
   "threshold_ms": 5000,
   "check": "NF-PERF-04",
-  "recorded_at": "2026-12-01T15:44:38",
+  "recorded_at": "2026-12-05T22:46:50",
   "os": "Windows 11",
   "python": "3.14.0"
 }

@@ -3,7 +3,7 @@
   "failures": 0,
   "details": [],
   "check": "NF-REL-01",
-  "recorded_at": "2026-12-01T15:45:08",
+  "recorded_at": "2026-12-05T22:47:19",
   "os": "Windows 11",
   "python": "3.14.0"
 }

@@ -2,19 +2,19 @@
   "metric": "login page timings (ms)",
   "domContentLoaded": {
     "runs": 5,
-    "min": 244,
-    "median": 249,
-    "max": 529
+    "min": 161,
+    "median": 1083,
+    "max": 2639
   },
   "load": {
     "runs": 5,
-    "min": 244,
-    "median": 252,
-    "max": 561
+    "min": 163,
+    "median": 1084,
+    "max": 2640
   },
   "threshold_ms": 3000,
   "check": "NF-PERF-01",
-  "recorded_at": "2026-12-01T15:44:21",
+  "recorded_at": "2026-12-05T22:46:28",
   "os": "Windows 11",
   "python": "3.14.0"
 }

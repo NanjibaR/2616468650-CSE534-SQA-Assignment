@@ -1,19 +1,19 @@
 {
   "metric": "client-side navigation (ms)",
   "per_page": {
-    "accounts": 420,
-    "transfer": 403,
-    "send-money": 399,
-    "bill-pay": 390,
-    "transactions": 380,
-    "apply-loan": 965,
-    "notifications": 56,
-    "profile": 81,
-    "dashboard": 102
+    "accounts": 309,
+    "transfer": 534,
+    "send-money": 547,
+    "bill-pay": 363,
+    "transactions": 336,
+    "apply-loan": 300,
+    "notifications": 319,
+    "profile": 298,
+    "dashboard": 328
   },
   "threshold_ms": 2000,
   "check": "NF-PERF-03",
-  "recorded_at": "2026-12-01T15:44:33",
+  "recorded_at": "2026-12-05T22:46:44",
   "os": "Windows 11",
   "python": "3.14.0"
 }
