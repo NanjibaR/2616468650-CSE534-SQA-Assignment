@@ -8,7 +8,7 @@
 | **Application under test** | SecureBank (QA Playground Bank Demo) - <https://qaplayground.com/bank/login> |
 | **Language / tools** | Python · pytest · pytest-cov · requests · Flask · Selenium WebDriver 4 · Playwright · axe-core |
 | **Project repository** | https://github.com/NanjibaR/2616468650-CSE534-SQA-Assignment.git |
-| **Video presentation** | [paste your video link here] |
+| **Video presentation** | https://drive.google.com/drive/folders/1R9Q0KwQ1YOsgsaEAM74uMouEgQLn1vS3?usp=drive_link|
 
 ---
 
